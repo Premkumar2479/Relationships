@@ -10,33 +10,42 @@ async function main() {
 await mongoose.connect("mongodb://127.0.0.1:27017/relationDemo");
 }
 
-// schema
-const userSchema = new Schema({
-    username: String,
-    addresses: [
-        {
-            _id : false,
-            location: String,
-            city: String,
-        },
-    ],
-});
+
 
 const olderSchema =  new Schema ({
     item : String,
-    price : Int16Array,
+    price : Number,
 });
 
-const Order = mongoose.model("order",orderSchema)
+const orderSchema = new Schema({
+    name : String,
+    orders: [
+        {
+            type: Schema.Types.ObjectId,
+            ref:"Order",
+        }
+    ]
+})
 
-const addOrders = async() => {
-    let res = await Order.insertMany([
-        {item : " Somasa", Price:12},
-        {item: "Chips",Price:10},
-        {item: "Chocolate" , price:40},
-    ]);
-    console.log(res);
-}
+
+const Order = mongoose.model("order",orderSchema)
+const Customer = mongoose.model("Customer", customerSchema);
+
+const addCustomer = async () => {
+    let cust1 = new Customer({
+        name:"Rahul Kumar",
+    });
+
+    let order1 = await Order.findOne({item:"Chips"});
+};
+// const addOrders = async() => {
+//     let res = await Order.insertMany([
+//         {item : " Somasa", Price:12},
+//         {item: "Chips",Price:10},
+//         {item: "Chocolate" , price:40},
+//     ]);
+//     console.log(res);
+// }
 
 
 addOrders();
